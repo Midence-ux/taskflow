@@ -1,9 +1,24 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import TaskForm from '../../components/TaskForm'
+import { addTask } from '../../lib/tasks.functions'
 
 export const Route = createFileRoute('/tasks/new')({
-  component: RouteComponent,
+  component: NewTaskPage,
 })
 
-function RouteComponent() {
-  return <div>Hello "/tasks/new"!</div>
+function NewTaskPage() {
+  const navigate = useNavigate()
+
+  return (
+    <main className="page-wrap p-6">
+      <h1 className="mb-4 text-2xl font-bold">Nueva tarea</h1>
+      <TaskForm
+        submitLabel="Crear"
+        onSubmit={async (data) => {
+          await addTask({ data })
+          await navigate({ to: '/tasks' })
+        }}
+      />
+    </main>
+  )
 }

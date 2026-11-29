@@ -1,6 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useRouter } from '@tanstack/react-router'
 import TaskCard from '../../components/TaskCard'
-import { fetchTasks } from '../../lib/tasks.functions'
+import { fetchTasks, removeTask, toggleTask } from '../../lib/tasks.functions'
+import NavLink from '../../components/NavLink'
 
 export const Route = createFileRoute('/tasks/')({
   loader: () => fetchTasks(),
@@ -9,6 +10,17 @@ export const Route = createFileRoute('/tasks/')({
 
 function TasksPage() {
   const tasks = Route.useLoaderData()
+  const router = useRouter()
+
+  async function handleToggle(id: number) {
+    await toggleTask({ data: id })
+    await router.invalidate()
+  }
+
+  async function handleDelete(id: number) {
+    await removeTask({ data: id })
+    await router.invalidate()
+  }
 
   if (tasks.length === 0) {
     return <p className="p-6">No hay tareas todavía.</p>
@@ -17,13 +29,15 @@ function TasksPage() {
   return (
     <main className="page-wrap p-6">
       <h1 className="mb-4 text-2xl font-bold">Tareas</h1>
+      <NavLink to="/tasks/new" label="Nueva tarea"/>
+      <br className="my-4" />
       <ul className="flex flex-col gap-3">
         {tasks.map((task) => (
           <TaskCard
             key={task.id}
             task={task}
-            onToggle={(id) => console.log('toggle', id)}
-            onDelete={(id) => console.log('delete', id)}
+            onToggle={handleToggle}
+            onDelete={handleDelete}
           />
         ))}
       </ul>
