@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start'
 import { notFound } from '@tanstack/react-router'
-import { getTask, getTasks, createTask, deleteTask, updateTask } from './store'
+import { getTask, getTasks, createTask, deleteTask, updateTask, getCategories } from './store'
 import type { NewTask, Priority } from './types'
 
 const priorities: Array<Priority> = ['low', 'medium', 'high']
@@ -57,3 +57,7 @@ export const removeTask = createServerFn({ method: 'POST' })
   .handler(({ data: id }) => {
     return deleteTask(id)
   })
+
+export const fetchCategories = createServerFn({method: 'GET'}).handler(() => {
+  return getCategories()
+})

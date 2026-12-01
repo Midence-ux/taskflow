@@ -1,15 +1,18 @@
 import { createFileRoute, useRouter } from '@tanstack/react-router'
 import TaskCard from '../../components/TaskCard'
-import { fetchTasks, removeTask, toggleTask } from '../../lib/tasks.functions'
+import { fetchTasks, removeTask, toggleTask, fetchCategories } from '../../lib/tasks.functions'
 import NavLink from '../../components/NavLink'
 
 export const Route = createFileRoute('/tasks/')({
-  loader: () => fetchTasks(),
+    loader: async () => ({
+    tasks: await fetchTasks(),
+    categories: await fetchCategories(),
+  }),
   component: TasksPage,
 })
 
 function TasksPage() {
-  const tasks = Route.useLoaderData()
+  const { tasks, categories } = Route.useLoaderData()
   const router = useRouter()
 
   async function handleToggle(id: number) {
@@ -36,6 +39,7 @@ function TasksPage() {
           <TaskCard
             key={task.id}
             task={task}
+            category={categories.find((c) => c.id === task.categoryId)}
             onToggle={handleToggle}
             onDelete={handleDelete}
           />

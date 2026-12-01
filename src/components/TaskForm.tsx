@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import type { NewTask, Priority } from '../lib/types'
+import type { NewTask, Priority, Category } from '../lib/types'
 
 interface TaskFormProps {
+    categories: Array<Category>
     initialValues?: NewTask
     onSubmit: (data: NewTask) => Promise<void>
     submitLabel: string
@@ -16,6 +17,7 @@ const emptyTask: NewTask = {
 }
 
 export default function TaskForm({
+    categories,
     initialValues = emptyTask,
     onSubmit,
     submitLabel,
@@ -68,6 +70,25 @@ export default function TaskForm({
                 <option value="medium">Media</option>
                 <option value="high">Alta</option>
             </select>
+            <label className="flex flex-col gap-1 text-sm">
+                Categoría
+                <select
+                    value={values.categoryId ?? ''}
+                    onChange={(e) =>
+                        setValues({
+                            ...values,
+                            categoryId: e.target.value === '' ? null : Number(e.target.value),
+                        })
+                    }
+                >
+                    <option value="">Sin categoría</option>
+                    {categories.map((c) => (
+                        <option key={c.id} value={c.id}>
+                            {c.name}
+                        </option>
+                    ))}
+                </select>
+            </label>
             {error && <p className="text-red-500">{error}</p>}
             <button type="submit">{submitLabel}</button>
         </form>

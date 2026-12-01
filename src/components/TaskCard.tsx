@@ -1,8 +1,9 @@
-import type { Priority, Task } from '#/lib/types'
+import type { Priority, Task, Category } from '#/lib/types'
 import { Link } from '@tanstack/react-router'
 
 interface TaskCardProps {
     task: Task
+    category?: Category
     onToggle: (id: number) => void
     onDelete: (id: number) => void
 }
@@ -13,7 +14,7 @@ const priorityStyles: Record<Priority, string> = {
     high: 'bg-red-100 text-red-800',
 }
 
-export default function TaskCard({ task, onToggle, onDelete }: TaskCardProps) {
+export default function TaskCard({ task, category, onToggle, onDelete }: TaskCardProps) {
     const done = task.status === 'completed'
 
     return (
@@ -32,6 +33,14 @@ export default function TaskCard({ task, onToggle, onDelete }: TaskCardProps) {
                 )}
                 {task.dueDate && <p className="text-sm opacity-60">{task.dueDate}</p>}
             </div>
+            {category && (
+                <span
+                    style={{ backgroundColor: category.color }}
+                    className="rounded-full px-2 py-1 text-xs"
+                >
+                    {category.name}
+                </span>
+            )}
             <span className={`rounded-full px-2 py-1 text-xs ${priorityStyles[task.priority]}`}>
                 {task.priority}
             </span>
