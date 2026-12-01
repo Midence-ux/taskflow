@@ -52,6 +52,23 @@ export const toggleTask = createServerFn({ method: 'POST' })
     return updateTask(id, { status })
   })
 
+export const editTask = createServerFn({method: 'POST'})
+  .validator((input: unknown)=>{
+    if (typeof input !== 'object' || input === null){
+      throw new Error('Datos invalidos')
+    }
+    const {id, values} = input as { id?: unknown; values?: unknown}
+    if (typeof id !== 'number'){
+      throw new Error('Id invalido')
+    }
+    return {id, values: parseNewTask(values)}
+  })
+  .handler(({data})=>{
+    const task = updateTask(data.id, data.values)
+    if (!task) throw notFound()
+    return task
+  })
+
 export const removeTask = createServerFn({ method: 'POST' })
   .validator((id: number) => id)
   .handler(({ data: id }) => {

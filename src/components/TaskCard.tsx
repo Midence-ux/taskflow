@@ -45,6 +45,12 @@ export default function TaskCard({ task, category, onToggle, onDelete }: TaskCar
                 {task.priority}
             </span>
             <button onClick={() => onDelete(task.id)}>Eliminar</button>
+            <Link
+                to="/tasks/$taskId"
+                params={{ taskId: String(task.id) }}
+            >
+                Editar
+            </Link>
         </li>
     )
 }
