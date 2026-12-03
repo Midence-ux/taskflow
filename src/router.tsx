@@ -1,4 +1,7 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router'
+import ErrorView from './components/ErrorView'
+import NotFoundView from './components/NotFoundView'
+import PendingView from './components/PendingView'
 import { routeTree } from './routeTree.gen'
 
 export function getRouter() {
@@ -7,6 +10,9 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
+    defaultPendingComponent: PendingView,
+    defaultErrorComponent: ErrorView,
+    defaultNotFoundComponent: NotFoundView,
   })
 
   return router
