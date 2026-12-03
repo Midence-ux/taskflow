@@ -29,6 +29,7 @@ let tasks: Array<Task> = [
 ]
 
 let nextTaskId = 3
+let nextCategoryId = 3
 
 export function getTasks(): Array<Task> {
     return tasks
@@ -68,4 +69,20 @@ export function deleteTask(id: number): boolean {
 
 export function getCategories(): Array<Category> {
   return categories
+}
+
+export function createCategory(name: string, color: string): Category {
+  const category: Category = { id: nextCategoryId++, name, color }
+  categories = [...categories, category]
+  return category
+}
+
+export type DeleteCategoryResult = 'deleted' | 'not-found' | 'in-use'
+
+export function deleteCategory(id: number): DeleteCategoryResult {
+  if (!categories.some((c) => c.id === id)) return 'not-found'
+  if (tasks.some((t) => t.categoryId === id)) return 'in-use'
+
+  categories = categories.filter((c) => c.id !== id)
+  return 'deleted'
 }
