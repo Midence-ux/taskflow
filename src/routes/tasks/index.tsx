@@ -5,6 +5,7 @@ import NavLink from '../../components/NavLink'
 import { priorities, statuses, filterTasks } from '../../lib/filters'
 import FilterBar from '../../components/FilterBar'
 import type { TaskFilters } from '../../lib/types'
+import { todayString } from '#/lib/dates'
 
 function validateSearch(search: Record<string, unknown>): TaskFilters {
   const text = search.search
@@ -15,6 +16,7 @@ function validateSearch(search: Record<string, unknown>): TaskFilters {
     categoryId:
       typeof search.categoryId === 'number' ? search.categoryId : undefined,
     search: text === undefined || text === '' ? undefined : String(text),
+    overdue: search.overdue === true ? true : undefined
   }
 }
 
@@ -33,7 +35,7 @@ function TasksPage() {
   const navigate = Route.useNavigate()
   const router = useRouter()
 
-  const visibleTasks = filterTasks(tasks, filters)
+  const visibleTasks = filterTasks(tasks, filters, todayString())
 
   async function handleToggle(id: number) {
     await toggleTask({ data: id })

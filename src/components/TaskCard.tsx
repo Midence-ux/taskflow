@@ -1,4 +1,5 @@
 import type { Priority, Task, Category } from '#/lib/types'
+import { formatDate } from '../lib/dates'
 import { Link } from '@tanstack/react-router'
 
 interface TaskCardProps {
@@ -31,7 +32,9 @@ export default function TaskCard({ task, category, onToggle, onDelete }: TaskCar
                 {task.description && (
                     <p className="text-sm opacity-70">{task.description}</p>
                 )}
-                {task.dueDate && <p className="text-sm opacity-60">{task.dueDate}</p>}
+                {task.dueDate && (
+                    <p className="text-xs opacity-60">{formatDate(task.dueDate)}</p>
+                )}
             </div>
             {category && (
                 <span

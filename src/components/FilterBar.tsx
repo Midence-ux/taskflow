@@ -69,6 +69,17 @@ export default function FilterBar({
         ))}
       </select>
 
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={filters.overdue ?? false}
+          onChange={(e) =>
+            onChange({ ...filters, overdue: e.target.checked ? true : undefined })
+          }
+        />
+        Solo vencidas
+      </label>
+
       <button type="button" onClick={() => onChange({})}>
         Limpiar filtros
       </button>

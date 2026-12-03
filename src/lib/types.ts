@@ -26,4 +26,5 @@ export interface TaskFilters {
   priority?: Priority
   categoryId?: number
   search?: string
+  overdue?: boolean
 }
