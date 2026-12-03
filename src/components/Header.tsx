@@ -19,20 +19,16 @@ export default function Header() {
         <div className="order-3 flex w-full flex-wrap items-center gap-x-4 gap-y-1 pb-1 text-sm font-semibold sm:order-none sm:w-auto sm:flex-nowrap sm:pb-0">
           <NavLink
             to="/"
-            label="Home"
+            label="Inicio"
             exact
           />
           <NavLink
             to="/tasks"
-            label="Tasks"
+            label="Tareas"
           />
           <NavLink
             to="/categories"
-            label="Categories"
-          />
-          <NavLink
-            to="/about"
-            label="About"
+            label="Categorias"
           />
         </div>
 
