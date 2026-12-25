@@ -1,0 +1,10 @@
+{
+  "name": "taskflow",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api dev",
+    "check": "pnpm -r check"
+  }
+}
